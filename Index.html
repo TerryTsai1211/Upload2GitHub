@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>我的練習首頁</title>
+    <style>
+        :root{
+            --bg:#f6f8fb; --card:#fff; --accent:#0366d6; --muted:#6b7280;
+            --radius:10px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial;
+        }
+        body{
+            margin:0; background:var(--bg); color:#111; -webkit-font-smoothing:antialiased;
+        }
+        .container{max-width:900px; margin:40px auto; padding:24px;}
+        header{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+        .brand{display:flex; align-items:center; gap:12px;}
+        .logo{width:48px; height:48px; background:linear-gradient(135deg,#4f46e5,#06b6d4); border-radius:10px; display:inline-block;}
+        h1{font-size:1.5rem; margin:0;}
+        p.lead{margin:6px 0 0; color:var(--muted); font-size:0.95rem;}
+        nav a{color:var(--accent); text-decoration:none; margin-left:12px; font-weight:600;}
+        main{margin-top:20px; display:grid; gap:18px;}
+        .card{background:var(--card); padding:18px; border-radius:var(--radius); box-shadow:0 6px 20px rgba(15,23,42,0.06);}
+        .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;}
+        .btn{display:inline-block; padding:8px 12px; background:var(--accent); color:white; border-radius:8px; text-decoration:none;}
+        footer{margin-top:18px; color:var(--muted); font-size:0.9rem; text-align:center;}
+        .meta{color:var(--muted); font-size:0.9rem;}
+        @media (max-width:520px){ header{flex-direction:column; align-items:flex-start;} }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <span class="logo" aria-hidden="true"></span>
+                <div>
+                    <h1>我的練習首頁</h1>
+                    <p class="lead">簡單的個人介紹與作品集範例，適合上傳到 GitHub Pages</p>
+                </div>
+            </div>
+            <nav>
+                <a href="#about">關於</a>
+                <a href="#projects">作品</a>
+                <a href="#contact">聯絡</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="about" class="card">
+                <h2>關於我</h2>
+                <p class="meta">Hi，我是練習用的開發者。這個頁面示範簡單的 HTML/CSS 結構，方便當作 GitHub 的靜態網站範例。</p>
+                <ul>
+                    <li>學習目標：熟悉 GitHub Pages、版面設計、部署流程</li>
+                    <li>技術：HTML、CSS（無外部框架）</li>
+                </ul>
+            </section>
+
+            <section id="projects" class="card">
+                <h2>作品概覽</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>專案 A</h3>
+                        <p class="meta">簡短描述：一個小型練習專案。</p>
+                        <p><a class="btn" href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">查看 GitHub</a></p>
+                    </div>
+                    <div class="card">
+                        <h3>專案 B</h3>
+                        <p class="meta">簡短描述：另一本範例。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="card">
+                <h2>聯絡我</h2>
+                <p class="meta">若要上傳到 GitHub，請將此檔案命名為 <code>index.html</code> 並推送到倉庫的 main 分支或 gh-pages 分支。</p>
+                <p>GitHub：<a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></p>
+            </section>
+        </main>
+
+        <footer>
+            <div>© <span id="year"></span> 你的姓名。此頁為練習用範例。</div>
+        </footer>
+    </div>
+
+    <script>
+        // 自動顯示目前年份
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
